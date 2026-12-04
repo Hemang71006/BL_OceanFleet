@@ -1,4 +1,3 @@
-
 package oceanfleet;
 
 import org.junit.jupiter.api.Test;
@@ -7,6 +6,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Project Name : OceanFleet
+ * Use Case     : UC2 - Store Vessel Records Using List
+ * Author       : Hemang
+ * Date         : 07-11-2026
+ *
+ * Description:
+ * Tests the VesselUtil class for storing vessel records in
+ * a List, including empty state, single and multiple additions,
+ * list replacement and incremental size growth.
+ */
 
 class VesselUtilTest {
 
@@ -84,5 +95,29 @@ class VesselUtilTest {
         assertSame(vessels, vesselUtil.getVesselList());
         assertEquals(1, vesselUtil.getVesselList().size());
         assertSame(vessel, vesselUtil.getVesselList().get(0));
+    }
+
+    // Test that list size grows incrementally with each vessel added
+    @Test
+    void testListSizeGrowsWithEachAddition() {
+
+        VesselUtil vesselUtil = new VesselUtil();
+
+        assertEquals(0, vesselUtil.getVesselList().size());
+
+        vesselUtil.addVesselPerformance(
+                new Vessel("V001", "Sea King", 25.5, "Cargo")
+        );
+        assertEquals(1, vesselUtil.getVesselList().size());
+
+        vesselUtil.addVesselPerformance(
+                new Vessel("V002", "Ocean Star", 18.0, "Tanker")
+        );
+        assertEquals(2, vesselUtil.getVesselList().size());
+
+        vesselUtil.addVesselPerformance(
+                new Vessel("V003", "Wave Rider", 22.3, "Cruise")
+        );
+        assertEquals(3, vesselUtil.getVesselList().size());
     }
 }
