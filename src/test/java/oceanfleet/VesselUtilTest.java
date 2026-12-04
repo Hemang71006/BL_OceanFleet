@@ -1,4 +1,3 @@
-
 package oceanfleet;
 
 import org.junit.jupiter.api.Test;
@@ -7,6 +6,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Project Name : OceanFleet
+ * Use Case     : UC2 & UC3 - Store Vessel Records Using List / Retrieve Vessel by Vessel ID
+ * Author       : Hemang
+ * Date         : 07-11-2026
+ *
+ * Description:
+ * Tests VesselUtil record storage (UC2) and vessel retrieval
+ * by vessel ID (UC3), including found, missing, case-sensitive,
+ * multi-vessel and empty-list scenarios.
+ */
 
 class VesselUtilTest {
 
@@ -131,6 +142,46 @@ class VesselUtilTest {
         );
 
         Vessel result = vesselUtil.getVesselById("v001");
+
+        assertNull(result);
+    }
+
+    // UC3 - Test retrieving the correct vessel when multiple vessels exist
+    @Test
+    void testGetVesselByIdAmongMultipleVessels() {
+
+        VesselUtil vesselUtil = new VesselUtil();
+
+        Vessel vessel1 = new Vessel(
+                "V001", "Sea King", 25.5, "Cargo"
+        );
+
+        Vessel vessel2 = new Vessel(
+                "V002", "Ocean Star", 18.0, "Tanker"
+        );
+
+        Vessel vessel3 = new Vessel(
+                "V003", "Wave Rider", 22.3, "Cruise"
+        );
+
+        vesselUtil.addVesselPerformance(vessel1);
+        vesselUtil.addVesselPerformance(vessel2);
+        vesselUtil.addVesselPerformance(vessel3);
+
+        Vessel result = vesselUtil.getVesselById("V003");
+
+        assertNotNull(result);
+        assertSame(vessel3, result);
+        assertEquals("Wave Rider", result.getVesselName());
+    }
+
+    // UC3 - Test retrieving a vessel from an empty list
+    @Test
+    void testGetVesselByIdOnEmptyList() {
+
+        VesselUtil vesselUtil = new VesselUtil();
+
+        Vessel result = vesselUtil.getVesselById("V001");
 
         assertNull(result);
     }
