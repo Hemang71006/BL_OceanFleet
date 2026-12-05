@@ -132,4 +132,82 @@ class UserInterfaceTest {
             System.setOut(originalOutput);
         }
     }
+
+    // Test that invalid vessel input format is handled with a retry
+    @Test
+    void testInvalidInputFormatIsHandled() {
+
+        String input =
+                "1\n" +
+                        "V001:Sea King:25.5\n" +
+                        "V001:Sea King:25.5:Cargo\n" +
+                        "V001\n";
+
+        InputStream originalInput = System.in;
+        PrintStream originalOutput = System.out;
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        try {
+            System.setIn(new ByteArrayInputStream(
+                    input.getBytes(StandardCharsets.UTF_8)
+            ));
+
+            System.setOut(new PrintStream(output));
+
+            UserInterface.main(new String[]{});
+
+            String result = output.toString();
+
+            assertTrue(result.contains(
+                    "Invalid vessel details. Please enter all four values."
+            ));
+            assertTrue(result.contains("Vessel Details:"));
+            assertTrue(result.contains(
+                    "V001 | Sea King | Cargo | 25.5 knots"
+            ));
+
+        } finally {
+            System.setIn(originalInput);
+            System.setOut(originalOutput);
+        }
+    }
+
+    // Test that user prompts and messages are displayed
+    @Test
+    void testUserPromptsAreDisplayed() {
+
+        String input =
+                "1\n" +
+                        "V001:Sea King:25.5:Cargo\n" +
+                        "V001\n";
+
+        InputStream originalInput = System.in;
+        PrintStream originalOutput = System.out;
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        try {
+            System.setIn(new ByteArrayInputStream(
+                    input.getBytes(StandardCharsets.UTF_8)
+            ));
+
+            System.setOut(new PrintStream(output));
+
+            UserInterface.main(new String[]{});
+
+            String result = output.toString();
+
+            assertTrue(result.contains("Enter number of vessels:"));
+            assertTrue(result.contains(
+                    "Enter vessel details (vesselId:vesselName:averageSpeed:vesselType):"
+            ));
+            assertTrue(result.contains("Enter vessel ID to search:"));
+            assertTrue(result.contains("Vessel Details:"));
+
+        } finally {
+            System.setIn(originalInput);
+            System.setOut(originalOutput);
+        }
+    }
 }
