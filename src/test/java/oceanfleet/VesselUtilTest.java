@@ -1,4 +1,3 @@
-
 package oceanfleet;
 
 import org.junit.jupiter.api.Test;
@@ -7,6 +6,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Project Name : OceanFleet
+ * Use Case     : UC2, UC3 & UC4 - Store Records / Retrieve by ID / Identify High-Performance Vessels
+ * Author       : Hemang
+ * Date         : 07-11-2026
+ *
+ * Description:
+ * Tests VesselUtil covering vessel list storage (UC2), retrieval
+ * by vessel ID (UC3) and identification of high-performance vessels (UC4).
+ */
 
 class VesselUtilTest {
 
