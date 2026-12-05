@@ -140,4 +140,37 @@ class UserInterfaceTest {
                 userInterface::run
         );
     }
+
+    // Test that the injected VesselUtil dependency is used by the UI
+    @Test
+    void testUserInterfaceUsesInjectedVesselUtil() {
+
+        VesselUtil vesselUtil = new VesselUtil();
+
+        vesselUtil.addVesselPerformance(
+                new Vessel("V001", "Sea King", 25.5, "Cargo")
+        );
+
+        // No vessels are added via the UI; search relies on injected VesselUtil
+        String input = "0\nV001\n";
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        Scanner scanner = new Scanner(input);
+
+        UserInterface userInterface = new UserInterface(
+                scanner,
+                new PrintStream(output),
+                vesselUtil
+        );
+
+        userInterface.run();
+
+        String result = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(result.contains("Vessel Details:"));
+        assertTrue(result.contains(
+                "V001 | Sea King | Cargo | 25.5 knots"
+        ));
+    }
 }
