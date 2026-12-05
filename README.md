@@ -73,23 +73,41 @@ BL_OceanFleet
 ## How to Run the Project
 
 ### Prerequisites
+
 - Java JDK 17 or later
 - Maven
 - IntelliJ IDEA or any Java-compatible IDE
 
-### Steps
+### Verify tool versions
 
-1. Clone the repository:
+Before building, confirm that Java and Maven are available:
 
 ```bash
-git clone <repository-url>
+java -version
+mvn -version
 ```
 
+### Terminal instructions
+
+The `main` branch contains project documentation. The application source code is maintained on the `develop` branch.
+
+Clone the repository and switch to `develop` to run the application:
+
+```bash
+git clone https://github.com/Hemang71006/BL_OceanFleet.git
+cd BL_OceanFleet
+git switch develop
+mvn clean compile
+java -cp target/classes oceanfleet.UserInterface
+```
+
+### IntelliJ IDEA instructions
+
+1. Clone the repository.
 2. Open the project in IntelliJ IDEA.
-
-3. Reload the Maven project.
-
-4. Run the application by executing `UserInterface.java`.
+3. Switch to the `develop` branch.
+4. Reload the Maven project.
+5. Run the application by executing `UserInterface.java`.
 
 ## Input Format
 
@@ -143,24 +161,33 @@ Run all tests using Maven:
 mvn clean test
 ```
 
-The tests cover:
+The `mvn clean test` command cleans previously compiled output, compiles the source and test code, and executes all JUnit 5 test classes using the Maven Surefire plugin.
+
+To build a distributable JAR and run tests as part of the build:
+
+```bash
+mvn clean package
+```
+
+The `mvn clean package` command cleans, compiles, runs tests, and packages the compiled classes into a JAR file under the `target/` directory.
+
+The existing JUnit 5 test coverage includes:
 
 - Vessel constructors, getters, and setters.
-- Vessel record storage.
-- Vessel retrieval by ID.
-- Identification of high-performance vessels.
-- Console input and output.
-- Refactored application functionality.
+- Vessel record storage using a List.
+- Vessel retrieval by vessel ID, including missing and case-sensitive lookups.
+- Identification of high-performance vessels, including ties and empty lists.
+- Console input and output, including invalid input handling.
 
 ## Git Workflow
 
 The project follows a feature-branch-based Git workflow.
 
-- `main` – Project README.
-- `develop` – Integrated application containing all completed use cases.
-- `feature/*` – Individual branches for implementing each use case.
+- `main` – Contains project documentation.
+- `develop` – Contains application source code and completed use cases.
+- `feature/*` – Contains individual use-case implementations and their tests.
 
-Each use case is developed, tested, and merged into the `develop` branch.
+Each feature branch is maintained and verified independently. The develop branch is maintained separately. Main remains separate from application development.
 
 ## Author
 
